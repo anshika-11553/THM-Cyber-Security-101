@@ -5,3 +5,5 @@ I'm documenting what I learn as I work through TryHackMe's Cyber Security 101 pa
 ## My notes
 
 [Module 2 · Linux Fundamentals](02-linux-fundamentals/README.md) — From my first terminal commands to reading Apache access logs.
+
+[Module 3 · Windows Fundamentals](03-windows-fundamentals/README.md) — From local file permissions and Windows Security to Active Directory and Group Policy.
