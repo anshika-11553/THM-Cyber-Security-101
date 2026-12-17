@@ -9,3 +9,5 @@ I'm documenting what I learn as I work through TryHackMe's Cyber Security 101 pa
 [Module 3 · Windows Fundamentals](03-windows-fundamentals/README.md) — From local file permissions and Windows Security to Active Directory and Group Policy.
 
 [Module 4 · Command Line](04-command-line/README.md) — Tracing connections to processes in Windows, filtering PowerShell objects and searching Linux logs with Bash.
+
+[Module 5 · Networking](05-networking/README.md) — Following a packet from my laptop to a web server, reading protocol exchanges and comparing plaintext traffic with TLS.
