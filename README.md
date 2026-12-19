@@ -11,3 +11,5 @@ I'm documenting what I learn as I work through TryHackMe's Cyber Security 101 pa
 [Module 4 · Command Line](04-command-line/README.md) — Tracing connections to processes in Windows, filtering PowerShell objects and searching Linux logs with Bash.
 
 [Module 5 · Networking](05-networking/README.md) — Following a packet from my laptop to a web server, reading protocol exchanges and comparing plaintext traffic with TLS.
+
+[Module 6 · Tools](06-Tools/README.md) — Reading captures with tcpdump, interpreting Nmap port states and inspecting DNS packets in Wireshark.
