@@ -9,6 +9,7 @@ In Module 5, I learned how packets travel across a network. Here’s how I choos
 | What traffic can I see from the terminal? | [tcpdump](#tcpdump) |
 | Which services are reachable on my lab machine? | [Nmap](#nmap) |
 | What’s inside a packet? | [Wireshark](#wireshark) |
+| Did a login succeed after repeated failures? | [Splunk](#splunk) |
 
 ## tcpdump
 
@@ -45,3 +46,55 @@ Wireshark is a graphical packet analyser. I can open the same `lab.pcap` file an
 To follow a DNS lookup, I enter `dns` in the display filter bar. I select a query, expand **Domain Name System** and check the requested name. Then I look for the matching response and check the **Answers** section for the returned address.
 
 A display filter only changes which packets I see. Clearing it brings the full capture back into view.
+
+## Splunk
+
+Wireshark helps me inspect packets. To find out whether a user actually signed in, I’d start with the application’s authentication logs. Splunk lets me search those logs across hosts and turn individual events into a timeline or a summary.
+
+In **Search & Reporting**, I pick a time range and write a query in **SPL** (Search Processing Language). Each pipe (`|`) passes the results to the next command.
+
+### How I find the right logs
+
+If my lab stores authentication events in an index called `auth`, I start with the last 15 minutes.
+
+```spl
+index=auth earliest=-15m latest=now
+| table _time host source sourcetype _raw
+```
+
+I check the event time (`_time`), the host, where the event came from (`source`) and the data format (`sourcetype`). I read the original event (`_raw`) to see how it records the username, IP address and login outcome. If the search is empty, I check the index name, my access and the time range first.
+
+### Mini lab · Did the user eventually get in?
+
+I can paste this example into Splunk without uploading a file. It generates six sample events, one minute apart.
+
+```spl
+| makeresults count=6
+| streamstats count AS attempt
+| eval _time=_time-(6-attempt)*60
+| eval user=if(attempt<=4,"alex","sam"), src_ip=if(attempt<=4,"192.0.2.10","192.0.2.20")
+| eval outcome=if(attempt=4 OR attempt=6,"success","failure")
+| sort 0 + _time
+| table _time user src_ip outcome
+```
+
+Reading from oldest to newest, I expect three failures followed by a success for Alex. Sam has one failure followed by a success.
+
+**Who had the most failures?** I append these lines to the same search.
+
+```spl
+| where outcome="failure"
+| stats count AS failures BY user src_ip
+| sort - failures
+```
+
+| user | src_ip | failures |
+| --- | --- | ---: |
+| alex | 192.0.2.10 | 3 |
+| sam | 192.0.2.20 | 1 |
+
+**What the summary hides** — The filter removed both successful logins. To check what happened after Alex’s third failure, I replace the three appended lines with `| where user="alex"`. That brings the fourth event back into view.
+
+Before escalating, I’d check whether Alex recognises the device and what the account did next. A few failed attempts followed by a successful login could also mean someone mistyped their password.
+
+[Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
