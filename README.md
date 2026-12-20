@@ -12,4 +12,6 @@ I'm documenting what I learn as I work through TryHackMe's Cyber Security 101 pa
 
 [Module 5 · Networking](05-networking/README.md) — Following a packet from my laptop to a web server, reading protocol exchanges and comparing plaintext traffic with TLS.
 
-[Module 6 · Tools](06-Tools/README.md) — Reading captures with tcpdump, interpreting Nmap port states and inspecting DNS packets in Wireshark.
+[Module 6 · Tools](06-Tools/README.md) — Reading captures with tcpdump, interpreting Nmap port states inspecting DNS packets in Wireshark and investigating login attempts in Splunk.
+
+**[Try the Splunk mini lab](06-Tools/README.md#splunk)** — Generate six sample logins and compare a failure summary with the full timeline. No log upload required.
