@@ -64,6 +64,18 @@ index=auth earliest=-15m latest=now
 
 I check the event time (`_time`), the host, where the event came from (`source`) and the data format (`sourcetype`). I read the original event (`_raw`) to see how it records the username, IP address and login outcome. If the search is empty, I check the index name, my access and the time range first.
 
+### How I read an SPL pipeline
+
+| Command | What I use it for |
+| --- | --- |
+| `makeresults count=6` | Create six temporary results for practice. |
+| `streamstats count AS attempt` | Number the results in the order they arrive. |
+| `eval` | Create or change a field, such as the outcome of each attempt. |
+| `sort 0 + _time` | Put all results in chronological order. The `0` removes the usual row limit. |
+| `table` | Keep only the columns I want to inspect. |
+| `where` | Keep rows that match a condition. |
+| `stats count BY user` | Collapse the events into one row per user with an event count. |
+
 ### Mini lab · Did the user eventually get in?
 
 I can paste this example into Splunk without uploading a file. It generates six sample events, one minute apart.
