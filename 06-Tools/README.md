@@ -109,4 +109,18 @@ Reading from oldest to newest, I expect three failures followed by a success for
 
 Before escalating, I’d check whether Alex recognises the device and what the account did next. A few failed attempts followed by a successful login could also mean someone mistyped their password.
 
+### Practice · Can I keep the timeline and the counts?
+
+I run the original six-event search again and append the following lines instead of filtering out successful logins.
+
+```spl
+| eval failed=if(outcome="failure",1,0)
+| streamstats sum(failed) AS failures_so_far BY user src_ip
+| table _time user src_ip outcome failures_so_far
+```
+
+**My self-check** — The six counts should read `1, 2, 3, 3, 1, 1`. Alex’s success adds zero, so the fourth row still shows three failures. Sam’s first attempt starts a separate count because the user and IP pair changes.
+
+I keep the oldest event first because `streamstats` works in row order. This counts all failures so far for each pair. A success doesn’t reset the count, so I can’t use it to measure a streak of consecutive failures.
+
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
