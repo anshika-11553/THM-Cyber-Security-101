@@ -136,4 +136,26 @@ For each exercise below, I start fresh with the six-event mini lab and append ju
 
 Alex’s first row shows `1` under `so_far` and `3` under `final_total`. On the fourth row both show `3`. [eventstats](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/eventstats) puts the group total on every row, so it includes failures that happened later. I use the running count when I need to know what was visible at the time.
 
+### Did a successful login break the streak?
+
+I change Alex’s second attempt to a success so I can see the counter restart. I filter to Alex first because the reset applies to all accumulated statistics in this search.
+
+```spl
+| where user="alex"
+| streamstats count AS step
+| eval outcome=if(step=2,"success",outcome)
+| eval failed=if(outcome="failure",1,0)
+| streamstats reset_before=(failed=0) sum(failed) AS streak
+| table step outcome streak
+```
+
+| Step | Outcome | Streak |
+| ---: | --- | ---: |
+| 1 | failure | 1 |
+| 2 | success | 0 |
+| 3 | failure | 1 |
+| 4 | success | 0 |
+
+I count two failures overall. The longest uninterrupted run is only one. [reset_before](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.4/search-commands/streamstats) clears the counter before processing each success.
+
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
