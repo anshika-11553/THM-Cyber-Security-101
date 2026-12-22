@@ -123,4 +123,17 @@ I run the original six-event search again and append the following lines instead
 
 I keep the oldest event first because `streamstats` works in row order. This counts all failures so far for each pair. A success doesn’t reset the count, so I can’t use it to measure a streak of consecutive failures.
 
+### How many failures did each user have by the end?
+
+For each exercise below, I start fresh with the six-event mini lab and append just that exercise’s SPL after `table _time user src_ip outcome`.
+
+```spl
+| eval failed=if(outcome="failure",1,0)
+| streamstats sum(failed) AS so_far BY user src_ip
+| eventstats sum(failed) AS final_total BY user src_ip
+| table user outcome so_far final_total
+```
+
+Alex’s first row shows `1` under `so_far` and `3` under `final_total`. On the fourth row both show `3`. [eventstats](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/eventstats) puts the group total on every row, so it includes failures that happened later. I use the running count when I need to know what was visible at the time.
+
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
