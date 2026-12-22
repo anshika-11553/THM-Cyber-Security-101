@@ -174,4 +174,18 @@ I expect **180 seconds for Alex** and **60 seconds for Sam**. Alex’s four atte
 
 This shortcut works here because each user has one successful login at the end. If the first success came before the first failure, the filter would drop that pair even if a later login succeeded.
 
+### Was one IP associated with several accounts?
+
+I keep the four failed attempts and simulate both users sharing one public IP.
+
+```spl
+| where outcome="failure"
+| eval src_ip="192.0.2.10"
+| stats count AS failures dc(user) AS accounts values(user) AS users BY src_ip
+```
+
+I expect one row with **4 failures across 2 accounts** (`alex` and `sam`). [dc(user)](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.3/statistical-and-charting-functions/aggregate-functions) counts each username once, even when Alex retries.
+
+**My self-check** — If I remove the `eval src_ip` line, I get two rows. The first IP has three failures and the second has one. Each IP now has one account. Before treating a shared address as suspicious, I’d check whether both users were on the same office network or VPN.
+
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
