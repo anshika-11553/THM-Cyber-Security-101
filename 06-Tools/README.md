@@ -158,4 +158,20 @@ I change Alex’s second attempt to a success so I can see the counter restart. 
 
 I count two failures overall. The longest uninterrupted run is only one. [reset_before](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.4/search-commands/streamstats) clears the counter before processing each success.
 
+### How long did each user take to sign in?
+
+```spl
+| eval failure_time=if(outcome="failure",_time,null())
+| eval success_time=if(outcome="success",_time,null())
+| stats min(failure_time) AS first_failure min(success_time) AS first_success BY user src_ip
+| where first_success>first_failure
+| eval seconds=first_success-first_failure
+| table user src_ip seconds
+| sort - seconds
+```
+
+I expect **180 seconds for Alex** and **60 seconds for Sam**. Alex’s four attempts span three one-minute gaps. I subtract the numeric timestamps before formatting them.
+
+This shortcut works here because each user has one successful login at the end. If the first success came before the first failure, the filter would drop that pair even if a later login succeeded.
+
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
