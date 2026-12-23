@@ -240,3 +240,20 @@ For each exercise below, start with this corrected search and append just the bl
 | /cart | 2 | 2 | 0 | 0 | 0 |
 
 I can confirm two server errors among three known checkout responses. Dividing by all four requests gives 50%, which answers a different question. Keeping `missing` visible tells me how much data I still need. If every status is missing, I leave the rate blank.
+
+### Did the errors happen together?
+
+```spl
+| eval window=_time
+| bin window span=30
+| eventstats count(eval(result="server_error")) AS errors_in_window BY window endpoint
+| where errors_in_window>0
+| sort 0 + _time
+| table _time request_id endpoint status result errors_in_window
+```
+
+I copy the timestamp before using [bin](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.0/search-commands/bin) so I can still see the exact request times. The copy holds Unix seconds, so `span=30` groups requests into 30-second intervals. [eventstats](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.1/search-commands/eventstats) adds the group count to each matching row.
+
+**Prediction** — Requests 3 and 4 returned 503 at seconds 20 and 30. They're only ten seconds apart, but each falls in a different interval. I expect rows 1, 3, 4 and 6, each showing one error in its group. The cart rows disappear because their endpoint had no server errors.
+
+**Change one thing** — With `span=60`, the same four rows each show two errors. A rule looking for two errors in a fixed interval would give different answers here. I’d include the exact timestamps in my investigation notes and check the checkout service logs around both requests.
