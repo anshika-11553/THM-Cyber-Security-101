@@ -189,3 +189,23 @@ I expect one row with **4 failures across 2 accounts** (`alex` and `sam`). [dc(u
 **My self-check** — If I remove the `eval src_ip` line, I get two rows. The first IP has three failures and the second has one. Each IP now has one account. Before treating a shared address as suspicious, I’d check whether both users were on the same office network or VPN.
 
 [Splunk reference · Generating sample events with makeresults](https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.3.2512/search-commands/makeresults)
+
+### Web log lab · Which requests failed?
+
+I want to find out why a checkout page looks unreliable. I can run this search in **Search & Reporting** without an index or a log upload. It creates six fictional requests, ten seconds apart. The first one starts at the beginning of the previous minute.
+
+```spl
+| makeresults count=6
+| streamstats count AS request_id
+| eval _time=relative_time(now(),"-1m@m")+(request_id-1)*10
+| eval path=if(request_id=2 OR request_id=5,"/cart","/checkout")
+| eval code=case(request_id=3 OR request_id=4,"503",request_id=6,"-",true(),"200")
+| eval log_line="GET ".path." HTTP/1.1 ".code
+| fields _time request_id log_line
+| rex field=log_line "^GET (?<endpoint>[^ ]+) HTTP/1[.]1 (?<status>[0-9]{3})$"
+| table _time request_id log_line endpoint status
+```
+
+I use [rex](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.2/search-commands/rex) to extract fields from text. In `GET /checkout HTTP/1.1 503`, the first named group captures `/checkout` and the second captures `503`.
+
+**Try it** — Look at request 6. I can read `/checkout` in the log, yet both extracted fields are blank. The final dash fails the three-digit check, so the whole pattern fails to match.
