@@ -224,3 +224,19 @@ If I group by `endpoint` now, the sixth request drops out of the summary. I repl
 I expect **four checkout requests** and **two cart requests**. Request 6 now has an endpoint and an `unknown` result. I’d check the original logging system before deciding whether that request succeeded or failed.
 
 For each exercise below, start with this corrected search and append just the block for that exercise.
+
+### What percentage of checkout requests returned a server error?
+
+```spl
+| stats count AS requests count(status) AS known count(eval(result="server_error")) AS errors BY endpoint
+| eval missing=requests-known
+| eval error_pct=if(known>0,round(100*errors/known,1),null())
+| sort - errors
+```
+
+| endpoint | requests | known | errors | missing | error_pct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| /checkout | 4 | 3 | 2 | 1 | 66.7 |
+| /cart | 2 | 2 | 0 | 0 | 0 |
+
+I can confirm two server errors among three known checkout responses. Dividing by all four requests gives 50%, which answers a different question. Keeping `missing` visible tells me how much data I still need. If every status is missing, I leave the rate blank.
