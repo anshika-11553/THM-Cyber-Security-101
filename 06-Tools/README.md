@@ -209,3 +209,18 @@ I want to find out why a checkout page looks unreliable. I can run this search i
 I use [rex](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.2/search-commands/rex) to extract fields from text. In `GET /checkout HTTP/1.1 503`, the first named group captures `/checkout` and the second captures `503`.
 
 **Try it** — Look at request 6. I can read `/checkout` in the log, yet both extracted fields are blank. The final dash fails the three-digit check, so the whole pattern fails to match.
+
+### Why did one checkout request disappear?
+
+If I group by `endpoint` now, the sixth request drops out of the summary. I replace the `rex` and `table` lines above with these lines so each field can match independently.
+
+```spl
+| rex field=log_line "^GET (?<endpoint>[^ ]+)"
+| rex field=log_line " HTTP/1[.]1 (?<status>[0-9]{3})$"
+| eval result=case(isnull(status),"unknown",match(status,"^5"),"server_error",true(),"other")
+| table _time request_id endpoint status result
+```
+
+I expect **four checkout requests** and **two cart requests**. Request 6 now has an endpoint and an `unknown` result. I’d check the original logging system before deciding whether that request succeeded or failed.
+
+For each exercise below, start with this corrected search and append just the block for that exercise.
