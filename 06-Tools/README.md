@@ -47,6 +47,8 @@ To follow a DNS lookup, I enter `dns` in the display filter bar. I select a quer
 
 A display filter only changes which packets I see. Clearing it brings the full capture back into view.
 
+**[Wireshark · The Basics](Wireshark.md)** — Inspect a 58,620-packet capture, trace an HTTP response and extract a JPEG. The [navigation exercises](Wireshark.md#packet-navigation) include answers you can reveal after trying each task.
+
 ## Splunk
 
 Wireshark helps me inspect packets. To find out whether a user actually signed in, I’d start with the application’s authentication logs. Splunk lets me search those logs across hosts and turn individual events into a timeline or a summary.
