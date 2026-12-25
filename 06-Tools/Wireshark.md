@@ -76,3 +76,67 @@ Wireshark also shows **18,364 bytes** under Reassembled TCP. That combines data 
 | HTTP ETag | `9a01a-4696-7e354b00` |
 
 </details>
+
+## Packet navigation
+
+Every frame has a unique number within the capture. If I know the number, I use **Ctrl + G**. If I only know the content, I use **Ctrl + F**.
+
+### 1. Find Artist 1 from a fragment
+
+I open **Edit → Find Packet**, choose **Packet Details** and **String**, enter `r4w` and click **Find**. I expand the matching field to read the full artist name.
+
+Two choices matter when a search comes back empty.
+
+- **Where to search** — Packet List searches the summary, Packet Details searches decoded fields and Packet Bytes searches the underlying data.
+- **What to match** — String finds text, Hex finds byte sequences, Regex matches a pattern and Display Filter tests a condition such as `http`. For text, I also check the case sensitivity setting.
+
+### 2. Follow the comment on packet 12
+
+I jump to frame `12` and expand **Packet comments**. The note points to frame `39765`. There I select the **JPEG** entry in Packet Details, right-click **Export Packet Bytes** and save the selected image as `image.jpg` on the lab desktop.
+
+```bash
+cd ~/Desktop
+md5sum image.jpg
+```
+
+The first part of the output is the MD5 requested by the lab. I hash the extracted JPEG. Hashing the entire capture or exporting the whole frame would give a different result.
+
+### 3. Find the alien’s name
+
+I open **File → Export Objects → HTTP**, look for `.txt` or `text/plain` and preview the text or save it and read it in a text editor.
+
+| What I want to keep | What I use |
+| --- | --- |
+| A temporary bookmark | **Ctrl + M** toggles a mark. Marked rows normally appear black and marks disappear when I close the capture. |
+| A note for the next analyst | Add a packet comment and save the PCAPNG file. |
+| Selected frames with their headers | **File → Export Specified Packets** and choose the marked packets. |
+| A transferred file | **File → Export Objects** for supported protocols such as HTTP, SMB, TFTP, IMF and DICOM. |
+
+### 4. Count warnings
+
+I clear the display filter, open **Analyze → Expert Information** and read the total for **Warning**. Counting the grouped rows can undercount repeated events.
+
+| Severity | Colour | Meaning |
+| --- | --- | --- |
+| Chat | Blue | Ordinary protocol activity |
+| Note | Cyan | Something worth checking, such as an application response code |
+| Warning | Yellow | A possible problem |
+| Error | Red | A decoding or protocol problem, such as a malformed packet |
+
+Groups describe the kind of finding, such as **Checksum**, **Deprecated**, **Malformed** or **Comment**. A warning can flag harmless behaviour (false positive), and a real issue can go unflagged (false negative).
+
+To compare an event with server logs, I use **View → Time Display Format → UTC Date and Time of Day**. A relative timestamp like `4.846969` tells me how many seconds elapsed since capture began. UTC gives me a common clock across systems.
+
+<details>
+<summary>Check my answers · Navigation</summary>
+
+| Exercise | Expected result |
+| --- | --- |
+| Artist 1 in frame 43362 | `r4w8173` |
+| MD5 of the exported JPEG | `911cd574a42865a956ccde2d04495ebf` |
+| Alien’s name | `Packetmaster` |
+| Warning count in the room | `1636` |
+
+</details>
+
+[Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
