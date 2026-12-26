@@ -10,6 +10,7 @@ In Module 5, I learned how packets travel across a network. Here’s how I choos
 | Which services are reachable on my lab machine? | [Nmap](#nmap) |
 | What’s inside a packet? | [Wireshark](#wireshark) |
 | Did a login succeed after repeated failures? | [Splunk](#splunk) |
+| What did my browser send when I clicked Next? | [Burp Suite](#burp-suite) |
 
 ## tcpdump
 
@@ -259,3 +260,9 @@ I copy the timestamp before using [bin](https://help.splunk.com/en/splunk-enterp
 **Prediction** — Requests 3 and 4 returned 503 at seconds 20 and 30. They're only ten seconds apart, but each falls in a different interval. I expect rows 1, 3, 4 and 6, each showing one error in its group. The cart rows disappear because their endpoint had no server errors.
 
 **Change one thing** — With `span=60`, the same four rows each show two errors. A rule looking for two errors in a fixed interval would give different answers here. I’d include the exact timestamps in my investigation notes and check the checkout service logs around both requests.
+
+## Burp Suite
+
+I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
+
+**[Burp Suite · The Basics](Burp-Suite.md)** — Read a catalogue request, distinguish interception from recording and [try the pagination exercise](Burp-Suite.md#repeater-exercise) to see why three successful responses can tell different stories.
