@@ -58,3 +58,30 @@ Connection: close
 | `200 OK` | The server reports success. I still check the body to see which items arrived. |
 
 The blank line after the headers marks the start of the body, if present. Here the request has no body. The response carries the item list in its body.
+
+## Repeater exercise
+
+**Question** — If two requests both return `200 OK`, did they return the same items?
+
+In an authorised practice catalogue with numbered pages, I can right-click the first page’s GET request in HTTP history and choose **Send to Repeater**. I send the original once to establish a baseline. Then I change only the page number and send again. Each send makes a new request.
+
+For an offline exercise, use these sample results.
+
+| Query | Status | Response body |
+| --- | --- | --- |
+| `?page=1` | 200 | `{"page":1,"items":["pen","notebook"]}` |
+| `?page=2` | 200 | `{"page":2,"items":["eraser","ruler"]}` |
+| `?page=3` | 200 | `{"page":3,"items":[]}` |
+
+1. Which fields confirm that the second page contains different products?
+2. Did the third request fail? What would I need to know before reporting a bug?
+
+<details>
+<summary>Check my answers</summary>
+
+1. The returned `page` changes from 1 to 2. The new values in `items` confirm that the products changed too. The page number alone would be insufficient evidence.
+2. The server reported success and returned an empty list. If the catalogue has only four items, that makes sense at two items per page. I’d check the total item count and expected behaviour for pages beyond the last result.
+
+</details>
+
+[PortSwigger · Repeater](https://portswigger.net/burp/documentation/desktop/tools/repeater)
