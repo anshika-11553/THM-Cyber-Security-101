@@ -24,3 +24,37 @@ Burp Proxy sits between the browser and the server. In Wireshark I can follow pa
 I remove cookies, authorization headers and personal data before sharing examples or screenshots.
 
 [PortSwigger · HTTP history](https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history)
+
+## Reading an HTTP exchange
+
+This fictional catalogue returns two items per page. The messages below are simplified examples, so there’s no live site to visit.
+
+**Request**
+
+```http
+GET /catalogue?page=1 HTTP/1.1
+Host: shop.test
+Accept: application/json
+
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Connection: close
+
+{"page":1,"items":["pen","notebook"]}
+```
+
+| Field | What it tells me |
+| --- | --- |
+| `GET` | The browser asks to retrieve a resource. |
+| `/catalogue` | The path identifies the catalogue. |
+| `?page=1` | The query string specifies which page to retrieve. |
+| `Accept` | The client asks for JSON. |
+| `Content-Type` | The server identifies the format it returned. |
+| `200 OK` | The server reports success. I still check the body to see which items arrived. |
+
+The blank line after the headers marks the start of the body, if present. Here the request has no body. The response carries the item list in its body.
