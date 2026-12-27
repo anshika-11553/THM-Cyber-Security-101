@@ -107,3 +107,33 @@ In this fictional lab, only `https://shop.test/` is in scope.
 A history filter controls what I see. I can't assume that traffic hidden by the filter was blocked.
 
 [PortSwigger · Scope](https://portswigger.net/burp/documentation/desktop/tools/target/scope) · [Site map](https://portswigger.net/burp/documentation/desktop/tools/target/site-map)
+
+## Decoder
+
+I typed **pen & paper** into the catalogue search box. Why does the request look different?
+
+```http
+GET /catalogue?q=pen%20%26%20paper&page=1 HTTP/1.1
+Host: shop.test
+```
+
+I split the query at the literal `&` first. That gives me two fields, `q` and `page`. I paste only the value of `q` into **Decoder** and apply URL decoding.
+
+| Encoded value | Decoded value |
+| --- | --- |
+| `pen%20%26%20paper` | `pen & paper` |
+| `A%2BB` | `A+B` |
+| `50%25` | `50%` |
+
+The encoded `%26` belongs to the search phrase. If I decoded the whole query before splitting it, I could mistake that ampersand for another field separator.
+
+**Try it offline** — For `?q=blue%20pen%20%26%20ink&page=2`, how many parameters are there, and what did the user type?
+
+<details>
+<summary>Check my answer</summary>
+
+Two parameters. The search term is `blue pen & ink` and the page is `2`. URL encoding preserves characters during transmission. Anyone with this string can decode it without a secret key.
+
+</details>
+
+[PortSwigger · Decoder](https://portswigger.net/burp/documentation/desktop/tools/decoder)
