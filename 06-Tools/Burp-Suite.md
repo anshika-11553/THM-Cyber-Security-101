@@ -137,3 +137,27 @@ Two parameters. The search term is `blue pen & ink` and the page is `2`. URL enc
 </details>
 
 [PortSwigger · Decoder](https://portswigger.net/burp/documentation/desktop/tools/decoder)
+
+## Comparer
+
+A customer says the sort button does nothing. Both responses have status `200` and their bodies are the same length. Did the product order change?
+
+**Before sorting**
+
+```json
+{"requestId":"a1","items":["ruler","eraser"]}
+```
+
+**After choosing alphabetical order**
+
+```json
+{"requestId":"a2","items":["eraser","ruler"]}
+```
+
+1. I paste the two sample bodies into **Comparer** as separate items. With captured responses I can also right-click each one and choose **Send to Comparer**.
+2. I compare the text side by side. For a byte-level question, I use the hex view.
+3. I group the differences by what they tell me. The request ID changed between calls. The order inside `items` changed too, and that answers the sorting question.
+
+The server returned the products in alphabetical order. I still need to check the page to see whether the browser displayed them in that order. Comparing the status and length alone would have missed the change.
+
+[PortSwigger · Comparer](https://portswigger.net/burp/documentation/desktop/tools/comparer)
