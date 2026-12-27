@@ -85,3 +85,25 @@ For an offline exercise, use these sample results.
 </details>
 
 [PortSwigger · Repeater](https://portswigger.net/burp/documentation/desktop/tools/repeater)
+
+## Scope and site map
+
+One click on **Next** produced four entries in this sample history. Which one tells me what appeared on page 2?
+
+| Host | Request | Response type |
+| --- | --- | --- |
+| `shop.test` | `GET /catalogue?page=2` | JSON |
+| `shop.test` | `GET /assets/app.css` | CSS |
+| `images.test` | `GET /ruler.png` | PNG |
+| `shop.test` | `GET /cart/count` | JSON |
+
+In this fictional lab, only `https://shop.test/` is in scope.
+
+1. In **Target → Scope**, I add the lab URL and check the scheme, host and path.
+2. In **Proxy → HTTP history**, I filter to in-scope items. The image disappears from the filtered view. The stylesheet and cart request still match the host.
+3. I select `/catalogue?page=2` and look for `page` and `items` in the response. Filtering by JSON alone would leave two candidates.
+4. In **Target → Site map**, I expand the shop host to see how the observed paths fit together. I return to history when I need the order of requests.
+
+A history filter controls what I see. I can't assume that traffic hidden by the filter was blocked.
+
+[PortSwigger · Scope](https://portswigger.net/burp/documentation/desktop/tools/target/scope) · [Site map](https://portswigger.net/burp/documentation/desktop/tools/target/site-map)
