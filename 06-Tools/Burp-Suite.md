@@ -161,3 +161,30 @@ A customer says the sort button does nothing. Both responses have status `200` a
 The server returned the products in alphabetical order. I still need to check the page to see whether the browser displayed them in that order. Comparing the status and length alone would have missed the change.
 
 [PortSwigger · Comparer](https://portswigger.net/burp/documentation/desktop/tools/comparer)
+
+## Practice · Where did my search go?
+
+After I search for **blue pen**, page 1 looks right. I click **Next** and see a notebook. The catalogue should keep the search term when I change pages.
+
+These fictional exchanges are enough to solve the exercise offline. Every response returned `200 OK`.
+
+| Action | GET request | Response body |
+| --- | --- | --- |
+| Search | `/catalogue?q=blue%20pen&page=1` | `{"page":1,"items":["blue pen A","blue pen B"]}` |
+| Click Next | `/catalogue?page=2` | `{"page":2,"items":["eraser","notebook"]}` |
+| Repeater check | `/catalogue?q=blue%20pen&page=2` | `{"page":2,"items":["blue pen C"]}` |
+
+1. Which field disappeared between the first two requests?
+2. Why is the last pair a better comparison for testing the missing field?
+3. What could I report confidently? What still needs investigation?
+
+<details>
+<summary>Check my investigation notes</summary>
+
+**Observed** — The browser sent the second request without `q`. The page number advanced correctly.
+
+**Controlled comparison** — In Repeater I keep page 2 fixed and restore only `q=blue%20pen`. Comparer shows that the returned items now match the original search. Comparing the first two rows alone changes both the page and the search term.
+
+**Report** — Searching for “blue pen” and clicking Next drops the search term from the outgoing request. The next page shows unrelated products. I would inspect how the Next link or browser code builds the URL before assigning the cause to a particular component.
+
+</details>
