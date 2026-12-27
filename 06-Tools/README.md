@@ -266,3 +266,12 @@ I copy the timestamp before using [bin](https://help.splunk.com/en/splunk-enterp
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
 
 **[Burp Suite · The Basics](Burp-Suite.md)** — Read a catalogue request, distinguish interception from recording and [try the pagination exercise](Burp-Suite.md#repeater-exercise) to see why three successful responses can tell different stories.
+
+### More Burp Suite practice
+
+| Question | Exercise |
+| --- | --- |
+| Which request loaded the products? | [Scope and site map](Burp-Suite.md#scope-and-site-map) |
+| Why does a search term contain `%26`? | [Decoder](Burp-Suite.md#decoder) |
+| Can equal-length responses contain different results? | [Comparer](Burp-Suite.md#comparer) |
+| Why did clicking Next clear the search? | [Investigate a missing query parameter](Burp-Suite.md#practice--where-did-my-search-go) |
