@@ -36,6 +36,24 @@ tcpdump -nn -r dns.pcap
 
 The second command writes packets to a file, so the terminal can look quiet. The limit is **20 matching packets**, not 20 seconds. If there are fewer, I press Ctrl+C and read what was saved. I keep raw captures private because even a DNS query can reveal a domain someone visited.
 
+### Which packets does my filter include?
+
+These examples use a general capture called `lab.pcap` and sample addresses. I substitute the addresses from my file.
+
+| Question | Filter |
+| --- | --- |
+| Which packets came from the client? | `src host 192.0.2.10` |
+| Which UDP packets went to the DNS service? | `udp dst port 53` |
+| Which UDP packets came back from that port? | `udp src port 53` |
+
+To keep both directions for one client across two ports, I group the alternatives.
+
+```bash
+tcpdump -nn -r lab.pcap 'host 192.0.2.10 and (port 53 or port 443)'
+```
+
+Without the parentheses, tcpdump evaluates `and` and `or` left to right. That would let port 443 traffic from unrelated hosts into my results.
+
 ## Nmap
 
 Nmap stands for Network Mapper. It sends probes to discover hosts and check which ports are reachable. I use it only on machines I have permission to test.
