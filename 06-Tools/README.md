@@ -54,6 +54,23 @@ tcpdump -nn -r lab.pcap 'host 192.0.2.10 and (port 53 or port 443)'
 
 Without the parentheses, tcpdump evaluates `and` and `or` left to right. That would let port 443 traffic from unrelated hosts into my results.
 
+### Did the resolver answer this query?
+
+```bash
+tcpdump -nn -tttt -r dns.pcap 'udp port 53'
+```
+
+Illustrative output with the date and trailing byte counts omitted
+
+```text
+10:15:00.100000 IP 192.0.2.10.53001 > 192.0.2.53.53: 4217+ A? example.test.
+10:15:00.124000 IP 192.0.2.53.53 > 192.0.2.10.53001: 4217 1/0/0 A 198.51.100.7
+```
+
+I read the last number after each IPv4 address as the port. The query asks for an IPv4 address (`A?`). The reply reverses the endpoints, including client port `53001`, and repeats transaction ID `4217`. Together those clues pair the lines.
+
+The answer is `198.51.100.7`. The timestamps are **24 ms apart** at the capture point. That interval includes network travel as well as resolver processing.
+
 ## Nmap
 
 Nmap stands for Network Mapper. It sends probes to discover hosts and check which ports are reachable. I use it only on machines I have permission to test.
