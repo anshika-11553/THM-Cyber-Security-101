@@ -89,6 +89,24 @@ Here’s a simplified example of the opening packets.
 
 The dot means ACK. I check the order because ACK also appears later during data transfer. This sequence shows a TCP handshake. I still need separate evidence to tell whether TLS succeeded or the page loaded.
 
+### Why is the output empty?
+
+If I can’t find a reply, I work backwards from the saved file.
+
+```bash
+tcpdump -nn -r lab.pcap -c 10
+tcpdump -nn -r lab.pcap 'host 192.0.2.10'
+tcpdump -nn -r lab.pcap 'host 192.0.2.10 and port 53'
+```
+
+1. **Check the file.** Do the first ten packets look like the right network and time window?
+2. **Check the direction.** A filter like `dst port 53` hides typical replies. Removing `dst` lets me see both directions.
+3. **Check what was recorded.** If I saved only UDP port 53 traffic, I can’t recover TCP packets by changing the read filter. For a fresh capture I check the interface and start recording before the lookup.
+
+If I only see the query, I write “No matching reply visible in this capture.” The capture may have stopped before the response arrived.
+
+[Command options](https://man7.org/linux/man-pages/man1/tcpdump.1.html) · [Filter syntax](https://man7.org/linux/man-pages/man7/pcap-filter.7.html)
+
 ## Nmap
 
 Nmap stands for Network Mapper. It sends probes to discover hosts and check which ports are reachable. I use it only on machines I have permission to test.
