@@ -24,6 +24,18 @@ This example reads a saved capture (`-r`) and keeps IP addresses and port number
 
 **What I look for** — In a typical DNS lookup, the query goes to port 53 and the reply comes back from port 53. The `>` symbol in tcpdump points from the sender to the receiver.
 
+### How do I save a short capture?
+
+On my own Linux lab machine, I list the interfaces first. I replace `eth0` with the interface carrying the traffic I want to study and choose a fresh filename.
+
+```bash
+tcpdump -D
+sudo tcpdump -i eth0 -c 20 -w dns.pcap 'udp port 53'
+tcpdump -nn -r dns.pcap
+```
+
+The second command writes packets to a file, so the terminal can look quiet. The limit is **20 matching packets**, not 20 seconds. If there are fewer, I press Ctrl+C and read what was saved. I keep raw captures private because even a DNS query can reveal a domain someone visited.
+
 ## Nmap
 
 Nmap stands for Network Mapper. It sends probes to discover hosts and check which ports are reachable. I use it only on machines I have permission to test.
