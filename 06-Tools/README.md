@@ -71,6 +71,24 @@ I read the last number after each IPv4 address as the port. The query asks for a
 
 The answer is `198.51.100.7`. The timestamps are **24 ms apart** at the capture point. That interval includes network travel as well as resolver processing.
 
+### Did the TCP connection open?
+
+Using a general capture, I narrow the output to one server and one client port.
+
+```bash
+tcpdump -nn -r lab.pcap 'tcp and host 198.51.100.7 and port 443 and port 51000'
+```
+
+Here’s a simplified example of the opening packets.
+
+| Direction | Flags | What happened |
+| --- | --- | --- |
+| Client 51000 → server 443 | `[S]` | The client sends SYN to start the connection. |
+| Server 443 → client 51000 | `[S.]` | The server replies with SYN and ACK. |
+| Client 51000 → server 443 | `[.]` | The client acknowledges the server’s SYN. |
+
+The dot means ACK. I check the order because ACK also appears later during data transfer. This sequence shows a TCP handshake. I still need separate evidence to tell whether TLS succeeded or the page loaded.
+
 ## Nmap
 
 Nmap stands for Network Mapper. It sends probes to discover hosts and check which ports are reachable. I use it only on machines I have permission to test.
