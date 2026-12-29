@@ -139,4 +139,23 @@ To compare an event with server logs, I use **View → Time Display Format → U
 
 </details>
 
+## Packet filtering
+
+**Task 5** starts with the same 58,620 packets in `Exercise.pcapng`. I use the display filter bar above the packet list and press **Enter**. Clearing it with **X** restores every captured packet. Traffic excluded by a capture filter before recording is unavailable.
+
+### Which filter answers my question?
+
+| I want to see | Display filter |
+| --- | --- |
+| Packets Wireshark decoded as HTTP | `http` |
+| DNS or ARP traffic | `dns or arp` |
+| All TCP or all UDP packets, separately | `tcp` or `udp` |
+| TCP traffic using port 80 or 443 at either end | `tcp.port == 80 or tcp.port == 443` |
+| UDP traffic using port 53 at either end | `udp.port == 53` |
+| Either direction for one IPv4 address | `ip.addr == 192.168.1.2` |
+| Only packets from that address | `ip.src == 192.168.1.2` |
+| Only packets to that address | `ip.dst == 192.168.1.2` |
+
+**Why do the counts differ?** Frame 1 from the earlier exercise is a TCP SYN to port 80. It matches `tcp.port == 80` before the client has sent any HTTP data. The `http` filter skips that handshake packet. HTTP can also travel over other ports.
+
 [Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
