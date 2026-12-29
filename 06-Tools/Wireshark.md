@@ -158,4 +158,14 @@ To compare an event with server logs, I use **View → Time Display Format → U
 
 **Why do the counts differ?** Frame 1 from the earlier exercise is a TCP SYN to port 80. It matches `tcp.port == 80` before the client has sent any HTTP data. The `http` filter skips that handshake packet. HTTP can also travel over other ports.
 
+### Build a filter from a field
+
+When I forget the syntax, I select a field in **Packet Details** and right-click it. The field I choose determines what Wireshark matches.
+
+- **Apply as Filter → Selected** runs the query immediately.
+- **Prepare as Filter → Selected** puts it in the bar so I can edit it first. I can add a second field with **…and Selected** or **…or Selected**, then press **Enter**.
+- **Apply as Column** puts a field beside each packet. I use this on **IPv4 → Time to Live** to compare TTL values without opening every row. I can hide the column by right-clicking a column heading.
+
+For example, `http and ip.src == 65.208.228.223` shows HTTP packets sent by the server from frame 38. Replacing `ip.src` with `ip.addr` includes HTTP packets in both directions. Using `or` instead of `and` would also include unrelated HTTP traffic and non-HTTP packets from that source.
+
 [Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
