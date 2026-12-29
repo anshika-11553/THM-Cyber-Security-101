@@ -133,6 +133,8 @@ A display filter only changes which packets I see. Clearing it brings the full c
 
 **[Wireshark · The Basics](Wireshark.md)** — Inspect a 58,620-packet capture, trace an HTTP response and extract a JPEG. The [navigation exercises](Wireshark.md#packet-navigation) include answers you can reveal after trying each task.
 
+**[Task 5 · Packet filtering](Wireshark.md#packet-filtering)** — Choose a filter by protocol, port or IP, then [try frames 4 and 33790](Wireshark.md#practice-with-exercisepcapng) to count HTTP packets and read the server’s response.
+
 ## Splunk
 
 Wireshark helps me inspect packets. To find out whether a user actually signed in, I’d start with the application’s authentication logs. Splunk lets me search those logs across hosts and turn individual events into a timeline or a summary.
