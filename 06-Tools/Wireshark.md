@@ -168,4 +168,18 @@ When I forget the syntax, I select a field in **Packet Details** and right-click
 
 For example, `http and ip.src == 65.208.228.223` shows HTTP packets sent by the server from frame 38. Replacing `ip.src` with `ip.addr` includes HTTP packets in both directions. Using `or` instead of `and` would also include unrelated HTTP traffic and non-HTTP packets from that source.
 
+### Follow a conversation
+
+I start with a packet in the list and choose the right-click option that fits the question.
+
+| My question | Action | What changes |
+| --- | --- | --- |
+| Which packets went between these endpoints? | **Conversation Filter → TCP** | Only packets matching the address and port pair remain visible, in both directions. |
+| What else happened around the same time? | **Colorize Conversation** | Related rows stand out while surrounding traffic stays visible. |
+| What did the browser ask for and what came back? | **Follow → HTTP Stream** | A separate window shows the reconstructed exchange. Wireshark also applies a stream filter. |
+
+In Follow Stream, client data is red and server data is blue by default. I can also follow TCP or UDP when available. The capture needs readable application data for me to see the message text. Following an encrypted stream alone won't decrypt it.
+
+After closing the window, I clear the stream filter with **X**. To undo temporary highlighting, I use **View → Colorize Conversation → Reset Colorization**.
+
 [Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
