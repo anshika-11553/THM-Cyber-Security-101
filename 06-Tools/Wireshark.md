@@ -182,4 +182,34 @@ In Follow Stream, client data is red and server data is blue by default. I can a
 
 After closing the window, I clear the stream filter with **X**. To undo temporary highlighting, I use **View → Colorize Conversation → Reset Colorization**.
 
+### Practice with Exercise.pcapng
+
+**Frame 4 · Which packets contain HTTP?**
+
+1. Press **Ctrl + G**, type `4` and press **Enter**.
+2. In Packet Details, right-click the **Hypertext Transfer Protocol** heading itself and choose **Apply as Filter → Selected**. Selecting a field inside it would make the query more specific.
+3. Read the query in the filter bar. At the bottom, record **Displayed** separately from the total packet count.
+
+<details>
+<summary>Check the query and packet count</summary>
+
+1. Filter query — `http`
+2. Displayed packets — `1089` out of `58620`
+
+</details>
+
+**Frame 33790 · What did the server return?**
+
+1. Clear the filter with **X**. Press **Ctrl + G** and jump to `33790`.
+2. Right-click the packet and select **Follow → HTTP Stream**.
+3. Search for `artist` in the server responses. Count the artist entries and read the second name exactly as written. The number of packets in the stream answers a different question.
+
+<details>
+<summary>Check the artist count and name</summary>
+
+3. Total artists — `3`
+4. Second artist — `Blad3`
+
+</details>
+
 [Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
