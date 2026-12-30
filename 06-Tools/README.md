@@ -135,6 +135,8 @@ A display filter only changes which packets I see. Clearing it brings the full c
 
 **[Task 5 · Packet filtering](Wireshark.md#packet-filtering)** — Choose a filter by protocol, port or IP, then [try frames 4 and 33790](Wireshark.md#practice-with-exercisepcapng) to count HTTP packets and read the server’s response.
 
+**[Mini lab · Why did checkout take two seconds?](Wireshark.md#why-did-checkout-take-two-seconds)** — Use a 13-frame sample trace to time DNS and TCP, match two HTTP replies and explain why the browser showed an error despite a 200 OK. No download required.
+
 ## Splunk
 
 Wireshark helps me inspect packets. To find out whether a user actually signed in, I’d start with the application’s authentication logs. Splunk lets me search those logs across hosts and turn individual events into a timeline or a summary.
