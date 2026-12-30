@@ -237,3 +237,18 @@ This **synthetic trace** is a paper exercise. The frame numbers belong only to t
 | 13 | 2.045 | Shop → Client | HTTP 503 Service Unavailable on 51000 |
 
 The shop is `192.0.2.20`. Times are relative to frame 1. Each HTTP message fits in one frame. Before checking the answers, pick the reply that belongs to frame 6.
+
+### Did DNS cause the wait?
+
+```wireshark
+dns.qry.name == "checkout.test" && dns.id == 0x0042
+```
+
+I check the name, transaction ID and reversed endpoints together. IDs can repeat. In the reply, I expand **Answers** and compare the A record with the destination of the next SYN.
+
+<details>
+<summary>Check the lookup time</summary>
+
+Frames 1 and 2 are 18 ms apart. Frame 3 goes to the returned address, 192.0.2.20. The two-second pause comes later.
+
+</details>
