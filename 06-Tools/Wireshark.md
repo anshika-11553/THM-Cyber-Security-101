@@ -267,3 +267,23 @@ This shows both connections. To isolate checkout in this example, I add `&& tcp.
 Frames 3–5 complete the handshake in 23 ms (0.043 − 0.020). Frame 7 starts a separate connection from port 51001. Counting both SYNs as retries would give the wrong diagnosis.
 
 </details>
+
+### Why did I see a 200 before the error?
+
+```wireshark
+http.request || http.response
+```
+
+I select the checkout GET and look for **Response in frame** under HTTP when Wireshark has linked the messages. If that field is missing, I inspect the stream and check the request order.
+
+<details>
+<summary>Match the two replies</summary>
+
+| Request | Reply | Elapsed |
+| --- | --- | ---: |
+| Frame 6 · /checkout | Frame 13 · 503 | 2,000 ms |
+| Frame 11 · /logo.svg | Frame 12 · 200 | 34 ms |
+
+Frame 8 acknowledges receipt of TCP data. It says nothing about whether the shop processed the order. The first HTTP response in the packet list belongs to the logo.
+
+</details>
