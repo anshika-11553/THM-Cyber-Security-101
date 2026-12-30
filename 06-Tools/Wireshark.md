@@ -213,3 +213,27 @@ After closing the window, I clear the stream filter with **X**. To undo temporar
 </details>
 
 [Lab walkthrough used to cross-check answers](https://kevinovitz.github.io/TryHackMe_Writeups/wiresharkthebasics/wiresharkthebasics/)
+
+## Why did checkout take two seconds?
+
+The browser shows an error after a long pause. Did the name lookup take too long? Did the connection open? Or did the browser wait for an HTTP reply?
+
+This **synthetic trace** is a paper exercise. The frame numbers belong only to this table. I can solve it here and reuse the display filters on a similar plaintext HTTP capture in Wireshark.
+
+| Frame | Time (s) | From → To | What I see |
+| ---: | ---: | --- | --- |
+| 1 | 0.000 | Client → Resolver | DNS query A checkout.test, ID 0x0042 |
+| 2 | 0.018 | Resolver → Client | DNS reply 0x0042, A 192.0.2.20 |
+| 3 | 0.020 | Client → Shop | TCP 51000 → 80, SYN |
+| 4 | 0.042 | Shop → Client | TCP 80 → 51000, SYN/ACK |
+| 5 | 0.043 | Client → Shop | TCP 51000 → 80, ACK |
+| 6 | 0.045 | Client → Shop | HTTP GET /checkout |
+| 7 | 0.047 | Client → Shop | TCP 51001 → 80, SYN |
+| 8 | 0.061 | Shop → Client | TCP 80 → 51000, ACK for the GET |
+| 9 | 0.069 | Shop → Client | TCP 80 → 51001, SYN/ACK |
+| 10 | 0.070 | Client → Shop | TCP 51001 → 80, ACK |
+| 11 | 0.071 | Client → Shop | HTTP GET /logo.svg on 51001 |
+| 12 | 0.105 | Shop → Client | HTTP 200 OK on 51001 |
+| 13 | 2.045 | Shop → Client | HTTP 503 Service Unavailable on 51000 |
+
+The shop is `192.0.2.20`. Times are relative to frame 1. Each HTTP message fits in one frame. Before checking the answers, pick the reply that belongs to frame 6.
