@@ -287,3 +287,13 @@ I select the checkout GET and look for **Response in frame** under HTTP when Wir
 Frame 8 acknowledges receipt of TCP data. It says nothing about whether the shop processed the order. The first HTTP response in the packet list belongs to the logo.
 
 </details>
+
+### What would I report?
+
+To measure the gap in Wireshark, I set the checkout GET as a time reference and use the time display relative to the reference. I read the timestamp on its matching reply. Subtracting the previous displayed packet's time could accidentally measure from the logo response.
+
+> The client received a 503 two seconds after sending GET /checkout. DNS took 18 ms and the TCP handshake took 23 ms. A separate request for /logo.svg succeeded in 34 ms. Most of the observed wait was between the checkout request and its response.
+
+**Next check** — I would use the actual capture timestamp and a request ID, if available, to compare gateway and application logs. The trace alone cannot tell me which component produced the 503 or how much time it spent processing the request.
+
+**What if the site uses HTTPS?** Without decryption, I can still inspect TCP timing for HTTPS over TCP. The path and HTTP status are encrypted. An empty HTTP filter alone does not tell me whether checkout succeeded.
