@@ -252,3 +252,18 @@ I check the name, transaction ID and reversed endpoints together. IDs can repeat
 Frames 1 and 2 are 18 ms apart. Frame 3 goes to the returned address, 192.0.2.20. The two-second pause comes later.
 
 </details>
+
+### Which connection carried checkout?
+
+```wireshark
+ip.addr == 192.0.2.20 && tcp.port == 80
+```
+
+This shows both connections. To isolate checkout in this example, I add `&& tcp.port == 51000`. In a longer capture I select the GET, expand **Transmission Control Protocol** and apply the **Stream index** as a filter. That keeps later connections that reuse a port out of my results.
+
+<details>
+<summary>Check the handshake and the extra SYN</summary>
+
+Frames 3–5 complete the handshake in 23 ms (0.043 − 0.020). Frame 7 starts a separate connection from port 51001. Counting both SYNs as retries would give the wrong diagnosis.
+
+</details>
