@@ -348,6 +348,20 @@ I copy the timestamp before using [bin](https://help.splunk.com/en/splunk-enterp
 
 **Change one thing** — With `span=60`, the same four rows each show two errors. A rule looking for two errors in a fixed interval would give different answers here. I’d include the exact timestamps in my investigation notes and check the checkout service logs around both requests.
 
+### Can I catch both errors across the boundary?
+
+I append this block to the corrected web search above. I use a 15-second [rolling window](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.3/search-commands/streamstats) and read events from oldest to newest.
+
+```spl
+| where result="server_error"
+| sort 0 + _time
+| streamstats time_window=15s count AS recent_errors BY endpoint
+| where recent_errors>=2
+| table _time endpoint request_id recent_errors
+```
+
+Only request **4** should appear. Its window includes request 3, ten seconds earlier. With `time_window=5s`, I expect no matches. Both errors still happened, even though the shorter window never counted them together.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
