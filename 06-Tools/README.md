@@ -436,6 +436,20 @@ This time I keep both buckets.
 
 For `backup-role` I expect **3 reads, 2 names and 3 paths**. Both `reports/mar.csv` and `archive/mar.csv` end in the same name. Counting just the key hides one object. Maya has one read, one name and one path.
 
+### What would I put in the investigation note?
+
+> The reports bucket recorded three distinct allowed GetObject requests. Maya’s request for jan.csv was allowed 60 seconds after the second distinct denial. The backup role read two other keys in reports. The sample doesn’t explain why Maya’s access changed or how many bytes were transferred.
+
+**Next check** — I’d compare the session identifiers and permission changes around events 3 and 5, then check transfer logs for the response size.
+
+**Test the conclusion** — In the cloud lab, insert this line immediately before the original `table` command and rerun the denial timeline.
+
+```spl
+| eval object_key=if(event_id=5,"apr.csv",object_key)
+```
+
+The timeline should now be empty. Maya still has one allowed read, but it’s for a different file. If the query still returns Maya, I’d check whether `object_key` is missing from the grouping.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
