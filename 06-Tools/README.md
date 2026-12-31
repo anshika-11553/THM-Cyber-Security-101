@@ -423,6 +423,19 @@ Eight rows become seven distinct events. Removing the listing and the archive re
 
 I expect **maya** on `reports/jan.csv` at event **5**, exactly **60 seconds** after event 3. Grouping by all three fields keeps a denial on one file from being paired with access to another. This search returns every later allowed read with a prior denial in the sample.
 
+### Can two objects have the same name?
+
+This time I keep both buckets.
+
+```spl
+| dedup event_id
+| where operation="GetObject" AND outcome="allowed"
+| eval object_path=bucket."/".object_key
+| stats count AS reads dc(object_key) AS names dc(object_path) AS paths values(object_path) AS objects BY actor
+```
+
+For `backup-role` I expect **3 reads, 2 names and 3 paths**. Both `reports/mar.csv` and `archive/mar.csv` end in the same name. Counting just the key hides one object. Maya has one read, one name and one path.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
