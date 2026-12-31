@@ -408,6 +408,21 @@ I expect event **3** with two copies, from rows **3 and 4**. In this sample the 
 
 Eight rows become seven distinct events. Removing the listing and the archive request leaves five reads. Three were allowed. The sample has no transfer size or completion details.
 
+### Did the same identity get access later?
+
+```spl
+| dedup event_id
+| where bucket="reports" AND operation="GetObject"
+| sort 0 + _time
+| eval denial_time=if(outcome="denied",_time,null())
+| streamstats max(denial_time) AS last_denial BY actor bucket object_key
+| where outcome="allowed" AND isnotnull(last_denial)
+| eval gap_seconds=_time-last_denial
+| table actor bucket object_key event_id gap_seconds
+```
+
+I expect **maya** on `reports/jan.csv` at event **5**, exactly **60 seconds** after event 3. Grouping by all three fields keeps a denial on one file from being paired with access to another. This search returns every later allowed read with a prior denial in the sample.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
