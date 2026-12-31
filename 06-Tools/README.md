@@ -392,6 +392,22 @@ For each cloud exercise below, append only that exercise’s block to the origin
 
 I expect event **3** with two copies, from rows **3 and 4**. In this sample the same event was collected twice. I can use `dedup event_id` because each distinct request here has its own ID. With real logs I’d verify the ID scope and compare the records before dropping a copy.
 
+### How many reads were allowed?
+
+```spl
+| dedup event_id
+| where bucket="reports" AND operation="GetObject"
+| stats count AS attempts count(eval(outcome="denied")) AS denied count(eval(outcome="allowed")) AS allowed BY actor
+| sort 0 - attempts
+```
+
+| actor | attempts | denied | allowed |
+| --- | ---: | ---: | ---: |
+| maya | 3 | 2 | 1 |
+| backup-role | 2 | 0 | 2 |
+
+Eight rows become seven distinct events. Removing the listing and the archive request leaves five reads. Three were allowed. The sample has no transfer size or completion details.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
