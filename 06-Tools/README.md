@@ -383,6 +383,15 @@ A teammate sees eight log rows and asks whether someone downloaded eight files. 
 
 For each cloud exercise below, append only that exercise’s block to the original eight-row search.
 
+### Which event appears twice?
+
+```spl
+| stats count AS copies values(row_no) AS rows BY event_id
+| where copies>1
+```
+
+I expect event **3** with two copies, from rows **3 and 4**. In this sample the same event was collected twice. I can use `dedup event_id` because each distinct request here has its own ID. With real logs I’d verify the ID scope and compare the records before dropping a copy.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
