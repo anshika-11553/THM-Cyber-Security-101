@@ -362,6 +362,27 @@ I append this block to the corrected web search above. I use a 15-second [rollin
 
 Only request **4** should appear. Its window includes request 3, ten seconds earlier. With `time_window=5s`, I expect no matches. Both errors still happened, even though the shorter window never counted them together.
 
+### Cloud audit lab · Who accessed the reports bucket?
+
+A teammate sees eight log rows and asks whether someone downloaded eight files. I want to check what each row represents first. These fictional events use simplified fields and run without a cloud account or an index.
+
+```spl
+| makeresults count=8
+| streamstats count AS row_no
+| eval event_id=if(row_no=4,3,row_no)
+| eval _time=relative_time(now(),"-10m@m")+event_id*30
+| eval actor=if(event_id<=5,"maya","backup-role")
+| eval bucket=if(event_id=8,"archive","reports")
+| eval operation=if(event_id=1,"ListBucket","GetObject")
+| eval outcome=if(event_id=2 OR event_id=3,"denied","allowed")
+| eval object_key=case(event_id=1,null(),event_id<=5,"jan.csv",event_id=6,"feb.csv",true(),"mar.csv")
+| table _time row_no event_id actor bucket operation outcome object_key
+```
+
+**First check** — Rows 3 and 4 have the same event ID and timestamp. Row 1 lists a bucket and has no object key. Row 8 belongs to a different bucket.
+
+For each cloud exercise below, append only that exercise’s block to the original eight-row search.
+
 ## Burp Suite
 
 I use Burp Proxy to match a browser action to its HTTP request and response. In Repeater, I can change one query parameter and compare the results.
