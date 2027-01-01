@@ -24,6 +24,21 @@ Imagine I upload my marksheet to a college portal over campus Wi-Fi. Three quest
 
 I still need to check the spelling of the domain. A different site can have a valid certificate for its own name.
 
+### Quick check · What went wrong?
+
+1. Someone on the network can read the marksheet during upload.
+2. The portal receives an altered file and accepts it without detecting the change.
+3. The browser cannot verify that the certificate belongs to the requested domain.
+
+<details>
+<summary>Match each observation to a security goal</summary>
+
+1. **Confidentiality** — Someone outside the intended audience could read the file.
+2. **Integrity** — The change went undetected.
+3. **Authentication** — The server’s identity remains unverified. I would pause the upload and check the official portal address.
+
+</details>
+
 ## Task 2 Importance of Cryptography
 
 The same document needs protection in several places.
