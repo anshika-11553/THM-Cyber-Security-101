@@ -105,6 +105,23 @@ The rule is the same for every letter. The shift amount is the key. This histori
 
 A **digital signature** serves a separate purpose. The signer uses a private key and others verify the signature with the corresponding public key. A signed document can still be readable.
 
+### Who signs and who verifies?
+
+Suppose the registrar issues a digitally signed marksheet and I send it to a recruiter.
+
+1. The registrar signs the document using the college’s private signing key.
+2. The recruiter obtains the corresponding public key from a trusted college source or a validated certificate.
+3. The recruiter verifies the signature against the received document. A successful check links the signed content to that key.
+
+**Can the recruiter correct a spelling mistake and keep the original signature valid for the edited content?**
+
+<details>
+<summary>Check my answer</summary>
+
+No. The original signature covers the original content. I would ask the registrar to issue and sign a corrected copy. Verification also cannot tell me whether the registrar entered the right name in the first place.
+
+</details>
+
 ## Task 6 Basic Math
 
 ### XOR
