@@ -151,6 +151,36 @@ I can use this to explain alphabet wraparound. If A is 0 and Z is 25, shifting Z
 
 </details>
 
+### Check my arithmetic in Python
+
+Before running this example in Python 3, I predict the four output bits and the remainder.
+
+```python
+left = 0b1010
+right = 0b1100
+result = left ^ right
+groups, remainder = divmod(31, 26)
+
+assert result == 0b0110
+assert groups * 26 + remainder == 31
+assert remainder == 31 % 26 == 5
+
+print(f"{result:04b}")
+print(groups, remainder)
+```
+
+<details>
+<summary>See the output and how to read it</summary>
+
+```text
+0110
+1 5
+```
+
+The format `04b` displays the integer 6 in binary with a leading zero. The second line means that 31 contains one complete group of 26 with five left over.
+
+</details>
+
 ## Task 7 Summary
 
 **Practice scenario** — The marksheet arrived over HTTPS and the portal encrypted it in storage. A classmate signed in with their own account and could still open my file. Which control would I check first?
