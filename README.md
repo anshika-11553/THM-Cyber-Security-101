@@ -15,3 +15,5 @@ I'm documenting what I learn as I work through TryHackMe's Cyber Security 101 pa
 [Module 6 · Tools](06-Tools/README.md) — Reading captures with tcpdump, interpreting Nmap port states inspecting DNS packets in Wireshark and investigating login attempts in Splunk.
 
 **[Try the Splunk mini lab](06-Tools/README.md#splunk)** — Generate six sample logins and compare a failure summary with the full timeline. No log upload required.
+
+[Cryptography · Cryptography Basics](cryptography/README.md) — Follow a document upload from browser to storage, compare encryption keys and practise XOR and modulo across seven tasks.
