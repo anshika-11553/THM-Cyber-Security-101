@@ -65,6 +65,23 @@ For example, **AES-GCM** also uses a nonce and produces an authentication tag. T
 
 **What about Base64?** It converts bytes into text for transport. Anyone who has that text can decode it without a secret key.
 
+### Three ways to represent the same PDF
+
+| My goal | Operation | What I can do with the result |
+| --- | --- | --- |
+| Send the bytes through a text-only field | Base64 encoding | Decode the text to recover the PDF. |
+| Keep a saved copy private | Authenticated encryption | Use the correct key and accompanying metadata to verify and recover the file. |
+| Check a downloaded copy against a trusted reference | SHA-256 hashing | Hash the download and compare the two digests. |
+
+**Practice** — My classmate sends a SHA-256 digest. Can I open it as a marksheet?
+
+<details>
+<summary>Check my answer</summary>
+
+No. I still need the PDF. A digest helps me compare files. To trust the comparison, I also need to know where the reference digest came from.
+
+</details>
+
 ## Task 4 Historical Ciphers
 
 The Caesar cipher uses a fixed shift. With a shift of three, each letter moves three positions forward. After Z, counting continues from A.
