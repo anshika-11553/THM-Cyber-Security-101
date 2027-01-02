@@ -12,6 +12,8 @@
 | [6. Basic Math](#task-6-basic-math) | How do XOR and modulo work? |
 | [7. Summary](#task-7-summary) | Can I explain the whole upload? |
 
+**Next room · [Public Key Cryptography Basics](public-key-cryptography-basics/README.md)** — Follow the marksheet through key agreement, encryption and receipt verification across eight tasks.
+
 ## Task 1 Introduction
 
 Imagine I upload my marksheet to a college portal over campus Wi-Fi. Three questions come up before I click **Submit**.
